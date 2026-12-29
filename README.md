@@ -1,6 +1,6 @@
 # Kit SuperSEO
 
-A pasta de trabalho da SuperSEO com o Claude Code. Trabalha em WordPress, Shopify e sites em código no GitHub, sempre com um cliente de cada vez.
+A pasta de trabalho da SuperSEO com o Claude Code. Trabalha em WordPress, Shopify, Nuvemshop e sites em código no GitHub, sempre com um cliente de cada vez.
 
 ## Guias
 

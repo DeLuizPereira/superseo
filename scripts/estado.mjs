@@ -30,7 +30,7 @@ const nome = activo();
 if (!nome) {
   console.log(`Sem cliente activo · /comecar na primeira vez, /cliente depois${nivelTexto}${versaoNova}`);
 } else {
-  let onde = 'sem ligação · /wp-ligar, /shopify-ligar ou /github-ligar';
+  let onde = 'sem ligação · /wp-ligar, /shopify-ligar, /nuvemshop-ligar ou /github-ligar';
   const env = `${pastaDe(nome)}/.env`;
   if (existsSync(env)) {
     // Um valor por linha, como no wp.mjs: uma chave vazia nunca apanha a linha de baixo, e as aspas saem.
@@ -38,7 +38,9 @@ if (!nome) {
     const valor = (k) => (texto.match(new RegExp(`^[ \\t\\uFEFF]*${k}[ \\t]*=[ \\t]*["']?([^\\s"']+)`, 'm')) || [])[1];
     const url = valor('WP_URL');
     const plat = valor('PLATAFORMA');
-    if (plat && !['shopify', 'github'].includes(plat) && valor('API_URL')) {
+    if (valor('NUVEMSHOP_LOJA')) {
+      onde = `loja Nuvemshop, ${nivelTexto === ' · GESTOR' ? 'LOJA REAL' : 'só escondido'} · ${valor('NUVEMSHOP_LOJA')}`;
+    } else if (plat && !['shopify', 'github'].includes(plat) && valor('API_URL')) {
       let host = valor('API_URL'); try { host = new URL(host).host; } catch {}
       onde = `${plat} · ${host}`;
     } else if (valor('GITHUB_REPO')) {

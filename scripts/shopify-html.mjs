@@ -17,7 +17,8 @@ const inline = (t) => esc(t).replace(/&lt;(\/?)(strong|em|a)(\s+href=&quot;((?:(
   return `<${tag} href="${esc(destino)}">`;
 });
 
-export async function html(blocos = [], perguntas = []) {
+// O nuvemshop-*.mjs usa os mesmos blocos e passa a sua função para as imagens: recebe { ficheiro | url, alt } e devolve o endereço.
+export async function html(blocos = [], perguntas = [], { imagem: daImagem = imagem } = {}) {
   if (!Array.isArray(blocos) || !blocos.length) throw new Error('Faltam os blocos do texto (blocos: [[\'h2\', ...], [\'p\', ...]]).');
   const partes = [];
   for (const [tipo, valor] of blocos) {
@@ -26,7 +27,7 @@ export async function html(blocos = [], perguntas = []) {
     else if (tipo === 'p') partes.push(`<p>${inline(valor)}</p>`);
     else if (tipo === 'citacao') partes.push(`<blockquote><p>${inline(valor)}</p></blockquote>`);
     else if (tipo === 'lista') partes.push(`<ul>${valor.map((i) => `<li>${inline(i)}</li>`).join('')}</ul>`);
-    else if (tipo === 'imagem') partes.push(`<p><img src="${esc(await imagem(valor))}" alt="${esc(valor.alt)}" loading="lazy"></p>`);
+    else if (tipo === 'imagem') partes.push(`<p><img src="${esc(await daImagem(valor))}" alt="${esc(valor.alt)}" loading="lazy"></p>`);
     else if (tipo === 'botao') {
       if (!valor?.texto || !valor?.url) throw new Error('Um botão precisa de texto e de url.');
       if (!ligacaoSegura(valor.url)) throw new Error(`Ligação recusada no botão: ${valor.url}. Só https, /, #, mailto: ou tel:.`);

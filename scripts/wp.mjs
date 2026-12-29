@@ -40,6 +40,10 @@ export function exigirLigacao() {
     console.error(`\n  O cliente ${cliente} é uma loja Shopify (${doFicheiro.SHOPIFY_LOJA}). Os scripts do WordPress não servem aqui: usar /shopify-pagina ou /shopify-artigo.\n`);
     process.exit(1);
   }
+  if (doFicheiro.NUVEMSHOP_LOJA) {
+    console.error(`\n  O cliente ${cliente} é uma loja Nuvemshop (${doFicheiro.NUVEMSHOP_LOJA}). Os scripts do WordPress não servem aqui: usar /nuvemshop-artigo ou /nuvemshop-catalogo.\n`);
+    process.exit(1);
+  }
   const falta = ['WP_URL', 'WP_USER', 'WP_APP_PASSWORD'].filter((k) => !process.env[k]);
   if (falta.length) {
     console.error(`\n  O cliente ${cliente} ainda não está ligado a nenhum site (falta ${falta.join(', ')}). Usar /wp-ligar.\n`);

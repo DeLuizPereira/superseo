@@ -1,6 +1,6 @@
 # Kit SuperSEO
 
-A pasta de trabalho da SuperSEO com o Claude Code. Fica no vosso computador para sempre e todos os clientes vivem aqui dentro. Trabalha em WordPress, Shopify, sites em código no GitHub e, com `/plataforma`, noutras plataformas.
+A pasta de trabalho da SuperSEO com o Claude Code. Fica no vosso computador para sempre e todos os clientes vivem aqui dentro. Trabalha em WordPress, Shopify, Nuvemshop, sites em código no GitHub e, com `/plataforma`, noutras plataformas.
 
 **Começar:** abrir o ficheiro `COMECE-AQUI.html` (duplo clique, abre no browser). Pergunta se é Windows ou Mac e se é a primeira vez ou se já há uma versão antiga, e mostra só os passos certos. O resumo está a seguir.
 
@@ -320,6 +320,10 @@ superseo-kit/
 | `/shopify-pagina` | Escreve uma página e grava-a escondida na loja |
 | `/shopify-artigo` | Escreve um artigo e grava-o escondido no blogue da loja, com resumo e perguntas frequentes |
 | `/shopify-publicar` | Publica, esconde ou apaga uma página ou um artigo da loja. Só no nível gestor |
+| `/nuvemshop-ligar` | Liga o cliente à loja Nuvemshop dele e lê o que o aplicativo alcança. Explica o MCP oficial |
+| `/nuvemshop-artigo` | Escreve um artigo e grava-o em rascunho no blogue da loja. No nível gestor, também páginas |
+| `/nuvemshop-catalogo` | Produtos, categorias, SEO, preços e stock em lote, e resumo de vendas |
+| `/nuvemshop-publicar` | Publica ou esconde artigos, páginas, produtos e categorias. Só no nível gestor |
 | `/github-ligar` | Liga o cliente ao repositório GitHub do site dele (um site em código) |
 | `/github-pagina` | Escreve ou altera uma página ou um artigo no repositório e entrega por Pull Request |
 | `/plataforma` | Estuda uma plataforma que o kit ainda não conhece (Wix, Webflow, Squarespace) |
@@ -408,6 +412,14 @@ Numa loja Shopify não há staging para páginas e artigos: o kit grava na loja 
 3. Trabalhar: `/shopify-pagina` e `/shopify-artigo`.
 
 O kit faz dois tipos de página na Shopify: de texto, dentro do modelo do tema, e com desenho (landing pages com herói, faixas, colunas e cartões, com o desenho dentro da própria página). As páginas com desenho mudam-se sempre pelo kit: não se editam no editor de texto do painel, que pode estragar o desenho ao guardar. Para as imagens de `imagens/` subirem, a app precisa de `write_files`; se faltar, o dono da loja junta-a no Dev Dashboard, carrega em Release e volta a instalar a app.
+
+## Clientes em Nuvemshop
+
+É sempre a loja real. No nível equipa, o kit grava só o que ninguém vê: artigos em rascunho, produtos e categorias escondidos. Páginas (que a Nuvemshop pode mostrar logo), produtos à vista, preços, stock e publicar são do nível gestor.
+
+1. O dono da loja cria um aplicativo sob medida no painel (Aplicativos → Aplicativos sob medida) e envia o ID da loja e o token por um canal seguro. O `/nuvemshop-ligar` tem o texto pronto a enviar-lhe.
+2. `/cliente` (criar o cliente) e `/nuvemshop-ligar`. O token grava-se num terminal à parte, com `node scripts/ligacao.mjs --plataforma nuvemshop`.
+3. Trabalhar: `/nuvemshop-artigo` e `/nuvemshop-catalogo`.
 
 ## Cliente sem staging: uma cópia no computador
 

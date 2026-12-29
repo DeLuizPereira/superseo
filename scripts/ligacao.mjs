@@ -1,6 +1,7 @@
 // Grava a ligação do cliente activo (clientes/<cliente>/.env). Corre-o a pessoa, num separador do Terminal
 // à parte, para a password ir do WordPress (ou a chave da app, numa loja Shopify) para o ficheiro sem passar pelo chat do Claude.
 // uso: node scripts/ligacao.mjs
+//      node scripts/ligacao.mjs --plataforma nuvemshop
 import { createInterface } from 'node:readline';
 import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { activo, pastaDe, nomeComercial } from './clientes.mjs';
@@ -52,6 +53,21 @@ if (iPlat > -1) {
   if (!/^[a-z][a-z0-9-]{1,30}$/.test(plat) || ['wordpress', 'shopify', 'github'].includes(plat)) {
     console.error('\n  uso: node scripts/ligacao.mjs --plataforma <nome>   (ex.: webflow, hubspot, ghost; para WordPress, Shopify e GitHub, sem --plataforma)\n');
     process.exit(1);
+  }
+  // A Nuvemshop tem conector próprio (scripts/nuvemshop.mjs): o ID da loja e o token do aplicativo sob medida.
+  if (plat === 'nuvemshop' || plat === 'tiendanube') {
+    console.log('  Loja Nuvemshop. O ID da loja e o token estão no painel da loja: Aplicativos → Aplicativos sob medida.\n');
+    const idLoja = (await pergunta('  ID da loja (só números): ')).replace(/\s/g, '');
+    const contacto = (await pergunta('  Email de contacto da agência (a Nuvemshop exige um em cada pedido, e recebe-o): ')).trim();
+    const token = (await pergunta('  Token (não aparece enquanto se escreve): ', true)).replace(/\s/g, '');
+    rl.close();
+    if (!/^\d+$/.test(idLoja) || !/^[\w.+-]+@[\w-]+(\.[\w-]+)+$/.test(contacto) || !/^[\w.-]{16,}$/.test(token)) {
+      console.error('\n  O ID da loja (só números), o email ou o token não estão completos. Nada foi gravado.\n');
+      process.exit(1);
+    }
+    writeFileSync(`${pastaDe(nome)}/.env`, `PLATAFORMA=nuvemshop\nNUVEMSHOP_LOJA=${idLoja}\nNUVEMSHOP_CONTACTO=${contacto}\nNUVEMSHOP_TOKEN=${token}\n`, { mode: 0o600 });
+    console.log('\n  Ligação gravada (loja Nuvemshop). Voltar ao Claude e escrever "feito".\n');
+    process.exit(0);
   }
   console.log(`  Plataforma ${plat}. Usar a chave com as permissões mínimas que o estudo da plataforma indicou (clientes/${nome}/plataforma.md).\n`);
   let api = '';

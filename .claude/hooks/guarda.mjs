@@ -40,6 +40,7 @@ const SKILLS_DO_KIT = [
   'comecar', 'cliente', 'actualizar', 'contribuir',
   'wp-ligar', 'wp-briefing', 'wp-landing', 'wp-seccao', 'wp-artigo', 'wp-rever', 'wp-design', 'design', 'wp-replicar',
   'shopify-ligar', 'shopify-pagina', 'shopify-artigo', 'shopify-publicar',
+  'nuvemshop-ligar', 'nuvemshop-artigo', 'nuvemshop-catalogo', 'nuvemshop-publicar',
   'github-ligar', 'github-pagina', 'plataforma',
   'criar-skill', 'aprender', 'seo',
   // Skills de design do taste-skill, que passaram a fazer parte do kit.
@@ -60,13 +61,27 @@ const doKit = (caminho) => {
 // O site real de um cliente (WP_LIVE, a loja Shopify ou o repositório GitHub, no .env dele), para o aviso. A password não se lê.
 const liveDe = (nome) => {
   try {
-    return (readFileSync(join(raiz, 'clientes', nome, '.env'), 'utf8').match(/^[ \t\uFEFF]*(?:WP_LIVE|SHOPIFY_LOJA|GITHUB_REPO)[ \t]*=[ \t]*["']?([^\s"']+)/m) || [])[1] || '';
+    return (readFileSync(join(raiz, 'clientes', nome, '.env'), 'utf8').match(/^[ \t\uFEFF]*(?:WP_LIVE|SHOPIFY_LOJA|NUVEMSHOP_LOJA|GITHUB_REPO)[ \t]*=[ \t]*["']?([^\s"']+)/m) || [])[1] || '';
   } catch { return ''; }
 };
 const activo = () => { try { return readFileSync(join(raiz, '.cliente'), 'utf8').trim(); } catch { return ''; } };
 const todosReais = () => { try { return readdirSync(join(raiz, 'clientes')).map(liveDe).filter(Boolean); } catch { return []; } };
 const eEnv = (caminho) => /^\.env(\.|$)/i.test(basename(String(caminho)));
 const MUDAR_KIT = 'isto altera o kit da agência (regras, scripts ou skills). Só se a pessoa o pediu. A próxima actualização da SuperSEO substitui estas alterações: se for para ficar para todos, propor com /contribuir';
+
+// O MCP oficial da Nuvemshop mexe na loja real sem passar pelos scripts: sem cópias e sem saber que cliente está activo.
+// Ler pode-se sempre. Escrever, só no nível gestor e com a ligação chamada nuvemshop-<cliente activo>. Apagar, nunca.
+const mcpLoja = ferramenta.match(/^mcp__(.*(?:nuvemshop|tiendanube).*?)__(.+)$/i);
+if (mcpLoja) {
+  const [, servidor, accao] = mcpLoja;
+  if (/delete|remove/i.test(accao)) bloquear('apagar na loja pelo MCP não volta atrás e não deixa cópia. Esconder em vez de apagar, ou apagar à mão no painel da loja.');
+  if (!/^(list|get|search)_/i.test(accao) && !/authenticat/i.test(accao)) {
+    if (!gestor) bloquear('pelo MCP da Nuvemshop, no nível equipa só se lê. O que ele grava fica logo na loja real.');
+    const certo = `nuvemshop-${activo()}`;
+    if (!activo() || servidor.toLowerCase() !== certo) bloquear(`o MCP só escreve na loja do cliente activo, e a ligação tem de se chamar ${activo() ? certo : 'nuvemshop-<cliente>'} (esta chama-se ${servidor}). Ver /nuvemshop-ligar.`);
+  }
+  process.exit(0);
+}
 
 // Ferramentas de ficheiros
 if (['Read', 'Edit', 'Write', 'MultiEdit', 'NotebookEdit'].includes(ferramenta)) {

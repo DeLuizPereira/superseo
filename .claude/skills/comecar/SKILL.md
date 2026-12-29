@@ -28,7 +28,7 @@ Onde querem trabalhar?
 1. WordPress de treino, só nesta máquina (recomendado para aprender)
 2. Um site de cliente, numa cópia de testes (staging)
 3. O site real que os clientes vêem (produção)
-4. Uma loja Shopify de cliente
+4. Uma loja Shopify ou Nuvemshop de cliente
 5. Um site em código, num repositório GitHub
 6. Outra plataforma (Wix, Webflow, HubSpot...) ou não sei em que está feito
 ```
@@ -36,7 +36,7 @@ Onde querem trabalhar?
 - **1:** seguir para o passo 1.
 - **2:** passar para `/cliente` (escolher ou criar o cliente) e depois `/wp-ligar`.
 - **3:** explicar que no site real o Claude só grava rascunhos: nunca publica, nunca apaga, nunca mexe no que já está publicado, e quem publica é sempre uma pessoa, no WordPress. Se for isso que querem, passar para `/cliente` e depois `/wp-ligar`, e ao ligar escolher a opção 2 (site real). Se houver staging, é sempre preferível.
-- **4:** explicar que na loja o Claude grava páginas e artigos escondidos (`/shopify-pagina`, `/shopify-artigo`), e que publicar, esconder ou apagar se faz com `/shopify-publicar`, que diz antes o que vai fazer e só avança com o sim da pessoa. Passar para `/cliente` e depois `/shopify-ligar`.
+- **4:** explicar que na loja o Claude grava páginas e artigos escondidos (`/shopify-pagina`, `/shopify-artigo`), e que publicar, esconder ou apagar se faz com `/shopify-publicar`, que diz antes o que vai fazer e só avança com o sim da pessoa. Passar para `/cliente` e depois `/shopify-ligar`. Numa loja Nuvemshop, `/nuvemshop-ligar`: artigos em rascunho e produtos escondidos; o que se vê na loja é do nível gestor.
 - **5:** explicar que o Claude trabalha num ramo próprio e entrega por Pull Request; o site só muda quando uma pessoa fizer o merge no GitHub. Passar para `/cliente` e depois `/github-ligar`.
 - **6:** passar para `/cliente` e depois `/plataforma`, que descobre em que está feito o site, pesquisa se tem API e diz como se trabalha nele (ou se só dá pelo Claude no Chrome).
 

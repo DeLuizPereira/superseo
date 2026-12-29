@@ -4,6 +4,8 @@ O que muda em cada versão, para quem actualiza. O `/actualizar` mostra as que a
 
 ## 2026.12.29
 
+- **Lojas Nuvemshop (Tiendanube):** `/nuvemshop-ligar`, `/nuvemshop-artigo`, `/nuvemshop-catalogo` e `/nuvemshop-publicar`. Artigos em rascunho, produtos e categorias com SEO, preços e stock em lote com cópia e reposição, e resumo de vendas. O MCP oficial da Nuvemshop também se pode ligar; a guarda só o deixa ler no nível equipa e nunca apagar. Testado com uma loja simulada: a primeira ligação a uma loja real deve ser numa loja de teste.
+- **Mac, «zsh: permission denied»:** o instalador do Mac passa a sair com permissão de execução, no GitHub e no zip. O caminho recomendado continua a ser `bash ` e arrastar o ficheiro.
 - **Guias no browser:** a pasta `docs/` traz o guia de instalação e um guia de comandos novo, por tarefa e com pesquisa.
 - **LEIA-ME:** a lista de comandos passa a ter `/github-ligar`, `/github-pagina` e `/plataforma`, e a pasta do kit no Mac é a pessoal, como no guia de instalação.
 

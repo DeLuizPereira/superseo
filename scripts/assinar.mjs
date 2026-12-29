@@ -38,6 +38,27 @@ writeFileSync(join(raiz, MANIFESTO), bruto);
 writeFileSync(join(raiz, ASSINATURA), `${sign(null, bruto, createPrivateKey(readFileSync(chave))).toString('base64')}\n`);
 
 // O zip leva só os ficheiros assinados e o manifesto, dentro de superseo-kit/.
+// O tar do Windows não guarda permissões de execução, e no Mac o instalador dava "zsh: permission denied".
+// Escreve-as no índice do zip (APPNOTE 4.3.12: atributos externos, com o modo Unix nos 16 bits de cima).
+function darExecucao(zip) {
+  const b = readFileSync(zip);
+  const fim = b.lastIndexOf(Buffer.from('PK\x05\x06', 'latin1'));
+  let p = b.readUInt32LE(fim + 16);
+  let feitos = 0;
+  for (let i = b.readUInt16LE(fim + 10); i > 0; i--) {
+    if (b.readUInt32LE(p) !== 0x02014b50) throw new Error('O índice do zip não está como se esperava.');
+    const nome = b.toString('utf8', p + 46, p + 46 + b.readUInt16LE(p + 28));
+    if (nome.endsWith('.command')) {
+      b[p + 5] = 3; // feito em Unix: sem isto, o Mac ignora o modo
+      b.writeUInt32LE((0o100755 << 16) >>> 0, p + 38);
+      feitos++;
+    }
+    p += 46 + b.readUInt16LE(p + 28) + b.readUInt16LE(p + 30) + b.readUInt16LE(p + 32);
+  }
+  if (!feitos) throw new Error('O zip não tem o instalador do Mac.');
+  writeFileSync(zip, b);
+}
+
 const temp = mkdtempSync(join(tmpdir(), 'kit-assinar-'));
 const pasta = join(temp, 'superseo-kit');
 try {
@@ -54,6 +75,7 @@ try {
     ? spawnSync(tar, ['-a', '-c', '-f', zip, '-C', temp, 'superseo-kit'], { encoding: 'utf8' })
     : spawnSync('zip', ['-qr', zip, 'superseo-kit'], { cwd: temp, encoding: 'utf8' });
   if (r.status !== 0) sair(`Não consegui fazer o zip: ${(r.stderr || r.error?.message || '').trim()}`);
+  darExecucao(zip);
   console.log(`\n  Versão ${versao} assinada (${Object.keys(ficheiros).length} ficheiros).\n  Zip: ${zip}\n  Falta: commit de VERSAO, MANIFESTO.json e ASSINATURA, tag v${versao} e release com o zip.\n`);
 } finally {
   rmSync(temp, { recursive: true, force: true });

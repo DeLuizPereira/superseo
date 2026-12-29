@@ -16,7 +16,7 @@ Cada plataforma estuda-se **uma vez**. O que se aprende fica em `plataformas/<no
 
 1. Pedir o endereço do site, se ainda não estiver na ficha do cliente.
 2. Ler a página pública, só a ler: a meta `generator`, os cabeçalhos (`x-powered-by`, `server`), os endereços dos ficheiros (`/wp-content/`, `cdn.shopify.com`, `static.wixstatic.com`, `website-files.com` (Webflow), `squarespace-cdn.com`, `hs-sites`/`hubspot`, `framerusercontent.com`, `/ghost/`...). Dizer à pessoa o que se encontrou e com que certeza.
-3. Já conhecida? WordPress → `/wp-ligar` · Shopify → `/shopify-ligar` · site em código num repositório → `/github-ligar`. Nesse caso, parar aqui.
+3. Já conhecida? WordPress → `/wp-ligar` · Shopify → `/shopify-ligar` · Nuvemshop ou Tiendanube → `/nuvemshop-ligar` · site em código num repositório → `/github-ligar`. Nesse caso, parar aqui.
 4. Ver se já existe `plataformas/<nome>.md`. Se existir e tiver menos de seis meses, usá-lo e saltar para o passo 4. Se for mais antigo, confirmar na pesquisa o que pode ter mudado.
 
 ## 2 · Pesquisar, nas fontes oficiais

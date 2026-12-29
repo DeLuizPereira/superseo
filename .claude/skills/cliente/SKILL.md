@@ -30,7 +30,7 @@ Correr `node scripts/cliente.mjs`. Mostrar a lista e qual está activo.
    - `marca.json`: as cores e os tipos de letra que as páginas usam;
    - `paginas/` e `artigos/`: cada página e artigo feito, para se poder refazer;
    - `.env`: a ligação ao site ou à loja, que só a pessoa grava.
-4. Próximo passo: perguntar se o site é WordPress ou Shopify. WordPress: `/wp-ligar`. Shopify: `/shopify-ligar`.
+4. Próximo passo: perguntar se o site é WordPress, Shopify ou Nuvemshop. WordPress: `/wp-ligar`. Shopify: `/shopify-ligar`. Nuvemshop: `/nuvemshop-ligar`.
 
 ## Nunca
 

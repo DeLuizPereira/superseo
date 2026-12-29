@@ -7,6 +7,7 @@ Serve para todos os clientes: antes de estudar uma plataforma, ver se já cá es
 |---|---|---|
 | WordPress (Elementor ou blocos) | API do WordPress, só rascunhos (gestor: também publicadas) | `/wp-ligar` |
 | Shopify | Admin API, páginas e artigos escondidos | `/shopify-ligar` |
+| Nuvemshop | Admin API: artigos em rascunho, produtos escondidos; páginas e preços só gestor. MCP oficial como complemento ([estudo](nuvemshop.md)) | `/nuvemshop-ligar` |
 | Site em código num repositório GitHub | Ramo próprio e Pull Request | `/github-ligar` |
 | Outras | Estudar com `/plataforma` e acrescentar aqui | `/plataforma` |
 

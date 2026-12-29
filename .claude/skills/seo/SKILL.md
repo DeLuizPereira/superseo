@@ -9,7 +9,7 @@ description: >
 
 # Página para SEO
 
-Lê-se antes de escrever uma página ou um artigo de SEO (`/wp-landing`, `/wp-artigo`, `/wp-seccao`, `/shopify-pagina`, `/shopify-artigo`) e volta-se aqui no fim, para verificar. Estas regras juntam-se às do `CLAUDE.md`, não as substituem.
+Lê-se antes de escrever uma página ou um artigo de SEO (`/wp-landing`, `/wp-artigo`, `/wp-seccao`, `/shopify-pagina`, `/shopify-artigo`, `/nuvemshop-artigo`, `/nuvemshop-catalogo`) e volta-se aqui no fim, para verificar. Estas regras juntam-se às do `CLAUDE.md`, não as substituem.
 
 ## Regras da SuperSEO
 
@@ -72,7 +72,7 @@ O schema que o site ainda não tem vai **na própria página**, com a peça `sch
 5. **O rever confirma:** acusa em "Corrigir" o schema do tipo que não está nem na página nem no Yoast (com o Rank Math, avisa em "Melhorias").
 6. **Validar** a página publicada no Rich Results Test ou no Schema Markup Validator, e dizer à pessoa que tipos se puseram.
 
-Na Shopify não vai código na página (a peça fica de fora): o schema vem do tema ou de uma app de SEO da loja, e diz-se à pessoa o que falta.
+Na Shopify e na Nuvemshop não vai código na página (a peça fica de fora): o schema vem do tema ou de uma app de SEO da loja, e diz-se à pessoa o que falta.
 
 ### O que fica para a pessoa
 
@@ -100,10 +100,10 @@ O kit não mexe em plugins, definições nem servidores. Redireccionamentos, can
 ## 4 · Para o Google
 
 - **Título**: 50 a 60 caracteres, com a palavra-chave perto do início. **Descrição**: 140 a 155, diz o que a pessoa ganha em clicar. Contar os caracteres antes de entregar.
-- No WordPress o kit não escreve no plugin de SEO: o título e a descrição ficam no ficheiro (`seo: { chave, titulo, descricao }`) e a pessoa cola-os no Yoast ou no Rank Math. Na Shopify vão no `seo` do ficheiro e o script grava-os.
+- No WordPress o kit não escreve no plugin de SEO: o título e a descrição ficam no ficheiro (`seo: { chave, titulo, descricao }`) e a pessoa cola-os no Yoast ou no Rank Math. Na Shopify e na Nuvemshop vão no `seo` do ficheiro e o script grava-os.
 - **Endereço**: curto, em minúsculas, com a palavra-chave, sem palavras de ligação. Numa página que já existe, o endereço não muda sem redireccionamento, e isso decide a pessoa.
 - **Texto alternativo** em todas as imagens, escrito para quem não vê; a palavra-chave só entra se descrever a imagem.
-- **Ligações internas**: pelo menos duas para outras páginas do site (`node scripts/listar.mjs`, ou `shopify-listar.mjs`), com texto que diz o destino. Propor também que páginas deviam ligar para esta, sem as alterar.
+- **Ligações internas**: pelo menos duas para outras páginas do site (`node scripts/listar.mjs`, `shopify-listar.mjs` ou `nuvemshop-listar.mjs`), com texto que diz o destino. Propor também que páginas deviam ligar para esta, sem as alterar.
 
 ## 5 · E-E-A-T (experiência, especialização, autoridade, confiança)
 
@@ -127,7 +127,7 @@ Sem `--chave`, o rever usa a do ficheiro da página ou a do `seo.json`. Conta as
 - Página de destino ou de contactos: `--tipo destino` (ou `seo: { tipo: 'destino' }` no ficheiro).
 - Outro mínimo só para esta página: `--palavras 800`.
 
-**Shopify**: o rever não lê a loja. Antes de gravar, verificar no ficheiro: o h1 (o `titulo`, numa página de texto ou num artigo; o `titulo(..., 'h1')` do herói, numa página com desenho) e o `handle` com a palavra-chave; a palavra-chave no primeiro parágrafo; h2 antes de qualquer h3; `seo.titulo` e `seo.descricao` dentro dos limites; pelo menos duas ligações para `/pages/`, `/collections/`, `/products/` ou `/blogs/`. Contar as palavras secção a secção e dizer o total à pessoa como aproximado. Depois de gravar, abrir a ligação do painel e reler.
+**Shopify e Nuvemshop**: o rever não lê a loja. Antes de gravar, verificar no ficheiro: o h1 (o `titulo`, numa página de texto ou num artigo; o `titulo(..., 'h1')` do herói, numa página com desenho) e o `handle` com a palavra-chave; a palavra-chave no primeiro parágrafo; h2 antes de qualquer h3; `seo.titulo` e `seo.descricao` dentro dos limites; pelo menos duas ligações para `/pages/`, `/collections/`, `/products/` ou `/blogs/`. Contar as palavras secção a secção e dizer o total à pessoa como aproximado. Depois de gravar, abrir a ligação do painel e reler.
 
 ## O seo.json do cliente
 
