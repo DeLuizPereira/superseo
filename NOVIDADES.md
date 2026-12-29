@@ -2,6 +2,11 @@
 
 O que muda em cada versão, para quem actualiza. O `/actualizar` mostra as que ainda não estão instaladas.
 
+## 2026.12.29
+
+- **Guias no browser:** a pasta `docs/` traz o guia de instalação e um guia de comandos novo, por tarefa e com pesquisa.
+- **LEIA-ME:** a lista de comandos passa a ter `/github-ligar`, `/github-pagina` e `/plataforma`, e a pasta do kit no Mac é a pessoal, como no guia de instalação.
+
 ## 2026.12.22
 
 - **Kit SuperSEO:** o kit passa a chamar-se SuperSEO, com nome, logótipo dos documentos e assinatura próprios. Só se instalam versões assinadas pela SuperSEO. As credenciais e a chave ficam em `~/.superseo-kit/`.

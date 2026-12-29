@@ -4,6 +4,8 @@ A pasta de trabalho da SuperSEO com o Claude Code. Fica no vosso computador para
 
 **Começar:** abrir o ficheiro `COMECE-AQUI.html` (duplo clique, abre no browser). Pergunta se é Windows ou Mac e se é a primeira vez ou se já há uma versão antiga, e mostra só os passos certos. O resumo está a seguir.
 
+**Guias no browser:** [instalação](https://deluizpereira.github.io/superseo/instalacao.html) e [comandos](https://deluizpereira.github.io/superseo/comandos.html). Sem internet, abrir `docs/instalacao.html` e `docs/comandos.html` com duplo clique.
+
 ---
 
 ## Primeira vez neste computador
@@ -142,7 +144,7 @@ Para desenrascar só naquela janela, sem fechar nada, este comando também funci
 $env:Path += ";$env:USERPROFILE\.local\bin"
 ```
 
-Se disser que não está instalado, ou se continuar a falhar, repetir o passo 4 da instalação (o instalador oficial põe-no sempre em `.localin`). Se foi instalado pelo npm, ver também o erro 4.
+Se disser que não está instalado, ou se continuar a falhar, repetir o passo 4 da instalação (o instalador oficial põe-no sempre em `.local\bin`). Se foi instalado pelo npm, ver também o erro 4.
 
 **2. Colou-se o comando de instalação do Mac**
 
@@ -226,7 +228,7 @@ Os instaladores apanham a maior parte destes casos e dizem o que fazer. Para os 
 
 **Nos dois:** nunca correr o instalador nem o Claude Code como administrador (`sudo` no Mac, "Executar como administrador" no Windows). Fica instalado na conta errada e depois dá erros de permissão.
 
-**Dentro do Claude:** se a conta não tiver acesso ao Claude Code, sair com `/logout` e entrar com a conta da SuperSEO; se já for essa, pedir acesso a um gestor. O "Do you want to proceed?" não é um erro: ver "Quando o Claude pede licença".
+**Dentro do Claude:** se a conta não tiver acesso ao Claude Code, sair com `/logout` e entrar com uma conta Claude que tenha acesso; se já for essa, falar com quem gere a conta. O "Do you want to proceed?" não é um erro: ver "Quando o Claude pede licença".
 
 ---
 
@@ -258,7 +260,7 @@ Fechar o Terminal e o VS Code por completo (`Cmd+Q`), abrir outra vez e repetir 
 
 **A pasta no Mac**
 
-1. Descompactar o zip (duplo clique) e mover a pasta `superseo-kit` para `Documentos`.
+1. Descompactar o zip (duplo clique) e mover a pasta `superseo-kit` para a pasta pessoal (no Finder, Ir → Pessoal). Nunca para o iCloud.
 2. Terminal, `cd ` (com espaço), arrastar a pasta para a janela, Enter. Depois `claude`, Enter, e escolher "Yes, I trust this folder".
 3. Escrever `/comecar`.
 
@@ -289,6 +291,7 @@ superseo-kit/
       referencias/    os prints e as medidas dos sites estudados
       levantamento.md o que o /wp-ligar encontrou no site
       validacao/      os documentos para o cliente validar o texto
+  docs/               os guias de instalação e de comandos, para abrir no browser
   scripts/            o que fala com o WordPress. Não se mexe
   treino/             o WordPress de treino
 ```
@@ -316,7 +319,10 @@ superseo-kit/
 | `/shopify-ligar` | Liga o cliente à loja Shopify dele e lê o plano, as permissões e os blogues |
 | `/shopify-pagina` | Escreve uma página e grava-a escondida na loja |
 | `/shopify-artigo` | Escreve um artigo e grava-o escondido no blogue da loja, com resumo e perguntas frequentes |
-| `/shopify-publicar` | Publica, esconde ou apaga uma página ou um artigo da loja. Diz antes o que vai fazer e só avança com o vosso sim |
+| `/shopify-publicar` | Publica, esconde ou apaga uma página ou um artigo da loja. Só no nível gestor |
+| `/github-ligar` | Liga o cliente ao repositório GitHub do site dele (um site em código) |
+| `/github-pagina` | Escreve ou altera uma página ou um artigo no repositório e entrega por Pull Request |
+| `/plataforma` | Estuda uma plataforma que o kit ainda não conhece (Wix, Webflow, Squarespace) |
 | `/criar-skill` | Cria uma receita própria de um cliente para uma tarefa que se repete |
 | `/aprender` | Junta as correcções repetidas e passa-as a regra do cliente |
 
@@ -387,7 +393,7 @@ O `/wp-ligar` diz que construtor o site usa. Num site sem Elementor, o Claude fa
 
 O Claude pode procurar fotografias gratuitas na Pixabay e propô-las para a página. Liga-se uma vez por computador:
 
-1. Entrar em pixabay.com com a conta da agência e abrir pixabay.com/api/docs. A chave aparece na secção "Parameters", no campo "key".
+1. Entrar em pixabay.com com a vossa conta e abrir pixabay.com/api/docs. A chave aparece na secção "Parameters", no campo "key".
 2. Num terminal à parte (no VS Code, botão +), correr `node scripts/pixabay.mjs --chave` e colar a chave. Não se escreve no chat do Claude.
 3. Pedir ao Claude, por exemplo: "procura fotografias na Pixabay de uma clínica dentária moderna".
 
@@ -452,7 +458,7 @@ Para o pôr no Drive: `node scripts/documento.mjs <número> --drive`. Com o Goog
 
 ## Actualizar e propor melhorias
 
-Cada versão do kit é um zip assinado pela SuperSEO (com `node scripts/assinar.mjs`, no computador que tem a chave). O kit ainda não tem repositório no GitHub: quando tiver, o endereço escreve-se em `REPOSITORIO`, no `scripts/repositorio.mjs`, e o Claude passa a ver lá as versões sozinho.
+Cada versão do kit é um zip assinado pela SuperSEO (com `node scripts/assinar.mjs`, no computador que tem a chave). O kit ainda não procura versões no GitHub: para isso, escreve-se o repositório em `REPOSITORIO`, no `scripts/repositorio.mjs`.
 
 **Actualizar.** Guarda-se o `superseo-kit-<versão>.zip` nas Transferências, sem lhe mudar o nome, e escreve-se `/actualizar`: o Claude encontra-o, mostra a versão nova e a instalada e, com a confirmação, instala. Os clientes, as ligações e as páginas ficam como estão. No fim, sair do Claude (`/exit`) e voltar a entrar.
 

@@ -153,7 +153,7 @@ printf '\nPróximo passo:\n'
 printf '  1. Fechar este Terminal e o VS Code, se estiver aberto.\n'
 printf '  2. Abrir o VS Code → File → Open Folder → %s\n' "$PASTA"
 printf '  3. No terminal do VS Code (Terminal → New Terminal), escrever: claude\n'
-printf '  4. Na primeira vez, entrar com a conta da SuperSEO. Depois escrever: /comecar\n'
+printf '  4. Na primeira vez, entrar com a vossa conta Claude. Depois escrever: /comecar\n'
 printf '\nSe o claude não for reconhecido ("command not found: claude"):\n'
 printf '  a. Fechar o VS Code por completo (Cmd+Q) e voltar a abrir. Um terminal novo no mesmo VS Code não chega.\n'
 printf '  b. Se continuar, colar isto no terminal e Enter (só vale nessa janela):\n'

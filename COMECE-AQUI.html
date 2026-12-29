@@ -243,7 +243,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
       precisa: nova ? '' : 'o /actualizar do passo 1 tem de ter dado erro. Se disse «Kit actualizado», não continuem.',
       pronto: ['O ficheiro <code class="c">superseo-kit-&lt;versão&gt;.zip</code> está na pasta de transferências.', 'Já acabou de descarregar: no browser não há barra de progresso nem «A transferir».'], h: `
       <p>Descarregar o ficheiro <code class="c">superseo-kit-&lt;versão&gt;.zip</code> que a SuperSEO vos enviou (por email, WhatsApp ou Drive).</p>
-      <p>O zip fica em ${TRANSF(win)}.</p>
+      <p>O zip fica n${TRANSF(win)}.</p>
       ${nova ? '' : '<div class="aviso"><strong>Não apaguem nem substituam a pasta antiga.</strong> A nova fica ao lado; a antiga é a vossa cópia de segurança até ao fim.</div>'}
       ${se('Não têm o zip?', '<p>Pedi-lo a um gestor, por WhatsApp ou email.</p>')}` });
     L.push({ t: 'Extrair a pasta', min: '1 min', onde: 'transf',
@@ -304,12 +304,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
         <li><strong>«sem permissão em ~/.local»</strong> (ou <code class="c">~/.claude</code>): o instalador mostra uma linha com <code class="c">sudo chown</code>. Colá-la, escrever a password do Mac e correr o instalador outra vez.</li>
         <li><strong>Nunca correr o instalador nem o Claude Code com <code class="c">sudo</code>:</strong> fica tudo na conta do sistema e depois dá «Permission denied».</li></ul>`)}` });
     L.push({ t: 'Abrir no VS Code e entrar no Claude', min: '2 min', onde: pasta,
-      obj: 'abrir a pasta do kit no VS Code e entrar no Claude com a conta da SuperSEO.',
+      obj: 'abrir a pasta do kit no VS Code e entrar com a vossa conta Claude.',
       precisa: 'o instalador do passo anterior acabado em «Tudo pronto». Se ainda estiver a correr, esperar: é a causa mais comum do «claude não é reconhecido».',
       pronto: ['O VS Code tem aberta a pasta do kit: à esquerda vê-se o <code class="c">CLAUDE.md</code>.', 'Depois de entrar na conta, aparece no terminal a caixa de escrita do Claude (uma linha com <code class="c">&gt;</code>).'], h: `
       <p>Fechar ${win ? 'a janela azul' : 'o Terminal'}${nova ? '' : ' e, se estiver aberto, o VS Code com a pasta antiga'}. Abrir o <strong>VS Code</strong> → <strong>File → Open Folder</strong> → a pasta ${nova ? 'do kit' : '<strong>NOVA</strong> (a que extraíram no passo 3, não a antiga)'}. Depois <strong>Terminal → New Terminal</strong> e escrever:</p>
       ${term(nova ? 'Terminal do VS Code' : 'Terminal do VS Code, na pasta NOVA', '$', 'claude')}
-      <p>Na primeira vez abre-se o browser para entrarem com a conta da SuperSEO.</p>
+      <p>Na primeira vez abre-se o browser para entrarem com a vossa conta Claude.</p>
       ${se('«claude» não é reconhecido?', `<ol>
         <li><strong>Fechar o VS Code por completo</strong> (${win ? 'todas as janelas' : '<kbd>Cmd</kbd> + <kbd>Q</kbd>'}) e voltar a abrir. O terminal só vê os programas novos depois disso; um terminal novo no mesmo VS Code não chega.</li>
         <li>Se continuar, ${win ? 'abrir o <strong>PowerShell</strong> (tecla Windows, escrever PowerShell, <kbd>Enter</kbd>), colar isto e carregar em <kbd>Enter</kbd>. Procura onde ficou o Claude (instalador oficial, winget ou npm) e diz ao Windows, para sempre:' : 'colar isto no Terminal e carregar em <kbd>Enter</kbd>. Procura onde ficou o Claude (instalador oficial, Homebrew ou npm) e diz ao Mac, para sempre:'}
@@ -321,7 +321,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visibl
       ${se('Erro de permissão ou de conta?', `<ul>
         <li><strong>O VS Code pergunta «Do you trust the authors of the files in this folder?»</strong> e o Claude pergunta se confia na pasta: escolher <strong>Yes</strong> nas duas.</li>
         <li><strong>${win ? '«Acesso negado» ao escrever <code class="c">claude</code>, ou o antivírus avisa' : '«permission denied: claude»'}:</strong> ${win ? 'o antivírus ou uma regra da empresa está a bloquear o Claude. Segurança do Windows → Protecção contra vírus e ameaças → Histórico de protecção → Permitir; se não aparecer lá, pedir à informática.' : 'colar <code class="c">sudo chown -R "$USER" ~/.local ~/.claude</code>, escrever a password do Mac e repetir o passo anterior.'}</li>
-        <li><strong>A conta não tem acesso ao Claude Code</strong> (por exemplo «doesn't have access» ao entrar): sair (<code class="c">/logout</code>) e entrar com a conta da SuperSEO. Se já for essa, pedir a um gestor que vos dê acesso.</li>
+        <li><strong>A conta não tem acesso ao Claude Code</strong> (por exemplo «doesn't have access» ao entrar): sair (<code class="c">/logout</code>) e entrar com uma conta Claude que tenha acesso ao Claude Code. Se já for essa, falar com quem gere a conta.</li>
         ${win ? '' : '<li><strong>«Operation not permitted» dentro do Claude:</strong> Definições do Sistema → Privacidade e Segurança → Ficheiros e pastas → ligar o Visual Studio Code. Depois fechar o VS Code (<kbd>Cmd</kbd> + <kbd>Q</kbd>) e voltar a abrir.</li>'}
         <li><strong>O Claude pergunta «Do you want to proceed?»:</strong> não é um erro, é o Claude a pedir licença antes de mexer em ficheiros. Ler o que ele vai fazer e escolher «Yes». Mais em «Quando o Claude pede licença», no LEIA-ME.</li></ul>`)}` });
     L.push(nova ? { t: 'Começar', min: '5 min', onde: 'kit',

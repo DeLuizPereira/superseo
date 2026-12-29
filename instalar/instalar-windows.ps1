@@ -187,7 +187,7 @@ Write-Host "`nPróximo passo:" -ForegroundColor White
 Write-Host "  1. Fechar este PowerShell e o VS Code, se estiver aberto (todas as janelas)."
 Write-Host "  2. Abrir o VS Code → File → Open Folder → $pasta"
 Write-Host "  3. No terminal do VS Code (Terminal → New Terminal), escrever: claude"
-Write-Host "  4. Na primeira vez, entrar com a conta da SuperSEO. Depois escrever: /comecar"
+Write-Host "  4. Na primeira vez, entrar com a vossa conta Claude. Depois escrever: /comecar"
 Write-Host "`nSe o claude não for reconhecido (`"O termo 'claude' não é reconhecido`"):" -ForegroundColor White
 Write-Host "  a. Fechar o VS Code por completo (todas as janelas) e voltar a abrir. Um terminal novo no mesmo VS Code não chega."
 Write-Host "  b. Se continuar, colar isto no terminal e Enter (só vale nessa janela):"
